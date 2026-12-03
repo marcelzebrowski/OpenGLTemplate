@@ -7,25 +7,22 @@
 
 #include "utils/MarcelsTimer.hpp"
 #include "utils/AudioManager.hpp"
-#include "utils/RessourceManager.hpp"
 #include "core/SceneFactory.hpp"
 #include "core/ViewportHandler.hpp"
-#include "core/Camera.hpp"
+//#include "core/Camera.hpp"
 #include "core/SceneManager.hpp"
 
-float delta;
-float elapsed;
+
 int maxWidth = 1920;
 int maxHeight = 1080;
 float lastX = (float)maxWidth / 2;
 float lastY = (float)maxHeight / 2;
 
-Camera camera(glm::vec3(0.0f, 0.0f, 3.0f),glm::vec3(0.0f, 0.0f, -1.0f),glm::vec3(0.0f, 1.0f, 0.0f));
+//Camera camera(glm::vec3(0.0f, 0.0f, 3.0f),glm::vec3(0.0f, 0.0f, -1.0f),glm::vec3(0.0f, 1.0f, 0.0f));
 ViewportHandler viewportHandler;
 AudioManager audioManager;
 
 void processInput(GLFWwindow *window){
-	const float camSpeed = 2.5f * delta;
     if(glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS){
         glfwSetWindowShouldClose(window, true);
 	}
@@ -65,8 +62,6 @@ int main(void) {
 	maxWidth = mode->width;
 	maxHeight = mode->height;
 
-	float aspectRatio;
-
 	glfwWindowHint(GLFW_DECORATED, GLFW_FALSE);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
@@ -89,8 +84,7 @@ int main(void) {
 		window = glfwCreateWindow(maxWidth, maxHeight, "Final First 2026", monitor, NULL);
 	#endif
 
-	aspectRatio = static_cast<float>(maxWidth/maxHeight);
-	
+
 	if (window == NULL){
 		spdlog::error("Failed to create GLFW window");
 		glfwTerminate();
@@ -112,7 +106,7 @@ int main(void) {
 		glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 	#endif
 
-	audioManager.PlaySong("sound/m4rc0-they-live.mp3");
+	audioManager.playMusic("sound/m4rc0-they-live.mp3");
 
 	glfwSwapInterval(1); 
 
@@ -132,19 +126,19 @@ int main(void) {
 		viewportHandler.framebufferSizeCallBack(width,height);
 
 		// Projection and co
-		glm::mat4 model = glm::mat4(1.0f);
-		glm::mat4 view = camera.getViewMatrix();
+		//glm::mat4 model = glm::mat4(1.0f);
+		//glm::mat4 view = camera.getViewMatrix();
 		//glm::mat4* projection = viewportHandler.getOrthogonalProjection();
-		glm::mat4& projectionOrthogonal = viewportHandler.getOrthogonalProjectionAddress();
+		//glm::mat4& projectionOrthogonal = viewportHandler.getOrthogonalProjectionAddress();
 
 		sceneManger.addScene(SceneFactory::createEmptyScene());
 
 		while(!glfwWindowShouldClose(window)){
-			delta = (float)timer.delta();
+			const double delta = timer.delta();
 
 			processInput(window);
 
-			audioManager.Update(delta);
+			audioManager.update();
 
 			glClearStencil(0);
 			glClear(GL_STENCIL_BUFFER_BIT);
@@ -165,6 +159,6 @@ int main(void) {
 	
 	glfwTerminate();
 
-	audioManager.StopSongs();
+	audioManager.stopMusic();
 	return 0;
 }
