@@ -1,24 +1,12 @@
-#include <iostream>
-
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
-#include <glm/glm.hpp>
 #include <spdlog/spdlog.h>
-
 #include "utils/MarcelsTimer.hpp"
 #include "utils/AudioManager.hpp"
 #include "core/SceneFactory.hpp"
 #include "core/ViewportHandler.hpp"
-//#include "core/Camera.hpp"
 #include "core/SceneManager.hpp"
 
-
-int maxWidth = 1920;
-int maxHeight = 1080;
-float lastX = (float)maxWidth / 2;
-float lastY = (float)maxHeight / 2;
-
-//Camera camera(glm::vec3(0.0f, 0.0f, 3.0f),glm::vec3(0.0f, 0.0f, -1.0f),glm::vec3(0.0f, 1.0f, 0.0f));
 ViewportHandler viewportHandler;
 AudioManager audioManager;
 
@@ -27,7 +15,6 @@ void processInput(GLFWwindow *window){
         glfwSetWindowShouldClose(window, true);
 	}
 }
-
 
 void initRessource(){
 	// hier mit dem RessourceManger Shader und Texturen laden
@@ -45,9 +32,6 @@ int main(void) {
 	// initialize and configure
 	glfwInit();
 
-	// fullscreen
-	//GLFWmonitor* primaryMonitor = glfwGetPrimaryMonitor();
-
 	int count;
 	GLFWmonitor** monitors = glfwGetMonitors(&count);
 	GLFWmonitor* monitor;
@@ -59,8 +43,11 @@ int main(void) {
 	 
 	
 	const GLFWvidmode* mode = glfwGetVideoMode(monitor);
-	maxWidth = mode->width;
-	maxHeight = mode->height;
+
+	if(!mode){
+		spdlog::error("Failed to get Video Mode");
+		return -1;
+	}
 
 	glfwWindowHint(GLFW_DECORATED, GLFW_FALSE);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
@@ -70,18 +57,16 @@ int main(void) {
    		glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
 	#endif
 
-
 	// create window
 	GLFWwindow* window;
 
 	#ifndef NDEBUG
 		// Debug-Modus: Windowed
-		maxWidth = 1920;
-		maxHeight = 1080;
-		window = glfwCreateWindow(maxWidth, maxHeight, "Final First 2026", NULL, NULL);
+		window = glfwCreateWindow(1920, 1080, "Final First 2026", NULL, NULL);
 	#else
 		// Release-Modus: Fullscreen
-		window = glfwCreateWindow(maxWidth, maxHeight, "Final First 2026", monitor, NULL);
+		glfwWindowHint(GLFW_AUTO_ICONIFY, GLFW_FALSE);
+		window = glfwCreateWindow(mode->width, mode->height, "Final First 2026", monitor, NULL);
 	#endif
 
 
@@ -90,7 +75,7 @@ int main(void) {
 		glfwTerminate();
 		return -1;
 	}else {
-		spdlog::info("width: {} height: {}", maxWidth, maxHeight);		
+		spdlog::info("width: {} height: {}", mode->width, mode->height);		
 	}
 	
 	glfwMakeContextCurrent(window);
@@ -125,12 +110,6 @@ int main(void) {
 		glfwGetFramebufferSize(window, &width,&height);
 		viewportHandler.framebufferSizeCallBack(width,height);
 
-		// Projection and co
-		//glm::mat4 model = glm::mat4(1.0f);
-		//glm::mat4 view = camera.getViewMatrix();
-		//glm::mat4* projection = viewportHandler.getOrthogonalProjection();
-		//glm::mat4& projectionOrthogonal = viewportHandler.getOrthogonalProjectionAddress();
-
 		sceneManger.addScene(SceneFactory::createEmptyScene());
 
 		while(!glfwWindowShouldClose(window)){
@@ -141,7 +120,6 @@ int main(void) {
 			audioManager.update();
 
 			glClearStencil(0);
-			glClear(GL_STENCIL_BUFFER_BIT);
 			glClearColor(0.1f,0.1f,0.1f,1.0f);
 			glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT| GL_STENCIL_BUFFER_BIT);
 			
@@ -152,6 +130,7 @@ int main(void) {
 			glfwPollEvents();
 
 			if(sceneManger.allFinished()){
+				spdlog::info("SceneManager meldet alle Szenen als fertig. Programm wird beendet.");
 				break;
 			}
 		}
