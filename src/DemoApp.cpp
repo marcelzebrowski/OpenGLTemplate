@@ -1,6 +1,7 @@
 #include "DemoApp.hpp"
 #include "core/SceneFactory.hpp"
 #include <spdlog/spdlog.h>
+#include <stdexcept>
 
 
 DemoApp::DemoApp(){
@@ -21,7 +22,7 @@ void DemoApp::initRessource(){
 }
 
 void DemoApp::createWindow(){
-int count;
+	int count;
 	GLFWmonitor** monitors = glfwGetMonitors(&count);
 	GLFWmonitor* monitor;
 	if(count > 0){
@@ -34,6 +35,7 @@ int count;
 
 	if(!mode){
 		spdlog::error("Failed to get Video Mode");
+		throw std::runtime_error("Failed to ger Video Mode");
 	}
 
 	glfwWindowHint(GLFW_DECORATED, GLFW_FALSE);
@@ -57,6 +59,7 @@ int count;
 	if (window == NULL){
 		spdlog::error("Failed to create GLFW window");
 		glfwTerminate();
+		throw std::runtime_error("Failed to create GLFW window");
 	}else {
 		spdlog::info("width: {} height: {}", mode->width, mode->height);		
 	}
@@ -66,6 +69,7 @@ int count;
 	// load all opengl function pointers
 	if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)){
 		spdlog::error("Failed to initialize GLAD");
+		throw std::runtime_error("Failed to initialize GLAD");
 	}
 
 	// configure mouse
