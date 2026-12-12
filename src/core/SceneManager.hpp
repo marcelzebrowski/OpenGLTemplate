@@ -17,6 +17,7 @@ public:
     void update(float deltaTime);
     void render();
     bool allFinished() const;
+    void clear();
 
 
 };

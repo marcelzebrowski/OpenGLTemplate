@@ -6,13 +6,15 @@
 
 DemoApp::DemoApp(){
 	initLogger();
-	glfwInit();
+	if(glfwInit() != GLFW_TRUE){
+		throw std::runtime_error("Failed to initialize GLFW");
+	}
 	createWindow();
 	initRessource();
 }
 
 DemoApp::~DemoApp(){
-	// TODO: scenenManager.clear()
+	sceneManager.clear();
 	glfwTerminate();
 	audioManager.stopMusic();
 }
@@ -96,6 +98,7 @@ void DemoApp::run(){
 	{
 		runLoop();
 	}
+	glDisable(GL_DEPTH_TEST);
 
 }
 

@@ -33,3 +33,7 @@ void SceneManager::render(){
 bool SceneManager::allFinished() const{
     return currentSceneIndex >= scenes.size();
 }
+
+void SceneManager::clear() {
+    // todo destroy all scenes
+}

@@ -7,7 +7,6 @@ int main(void) {
 		return EXIT_SUCCESS;
 	}catch(const std::runtime_error& e){
 		spdlog::error("Application error {}", e.what());
+		return EXIT_FAILURE;
 	}
-	
-	return 0;
 }
