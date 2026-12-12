@@ -4,20 +4,24 @@
 
 
 DemoApp::DemoApp(){
+	initLogger();
+	glfwInit();
+	createWindow();
+	initRessource();
+}
 
+DemoApp::~DemoApp(){
+	// TODO: scenenManager.clear()
+	glfwTerminate();
+	audioManager.stopMusic();
 }
 
 void DemoApp::initRessource(){
-    
+    sceneManager.addScene(SceneFactory::createEmptyScene());
 }
 
-
-void DemoApp::run(){
-
-    initLogger();
-	glfwInit();
-
-    int count;
+void DemoApp::createWindow(){
+int count;
 	GLFWmonitor** monitors = glfwGetMonitors(&count);
 	GLFWmonitor* monitor;
 	if(count > 0){
@@ -26,7 +30,6 @@ void DemoApp::run(){
 		monitor = glfwGetPrimaryMonitor();
 	}
 	 
-	
 	const GLFWvidmode* mode = glfwGetVideoMode(monitor);
 
 	if(!mode){
@@ -40,9 +43,6 @@ void DemoApp::run(){
 	#ifdef __APPLE__
    		glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
 	#endif
-
-	// create window
-	GLFWwindow* window;
 
 	#ifndef NDEBUG
 		// Debug-Modus: Windowed
@@ -73,52 +73,26 @@ void DemoApp::run(){
 		glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 	#endif
 
+	glfwSwapInterval(1);
+
+	// initial window registration
+	viewportHandler.registerWithWindow(window);
+
+	int width, height;
+	glfwGetFramebufferSize(window, &width,&height);
+	viewportHandler.framebufferSizeCallBack(width,height);
+}
+
+
+void DemoApp::run(){
+
 	audioManager.playMusic("sound/m4rc0-they-live.mp3");
 
-	glfwSwapInterval(1); 
-
     glEnable(GL_DEPTH_TEST);
-
 	{
-
-		initRessource();
-		
-		// initial window registration
-		viewportHandler.registerWithWindow(window);
-
-		int width, height;
-		glfwGetFramebufferSize(window, &width,&height);
-		viewportHandler.framebufferSizeCallBack(width,height);
-
-		sceneManger.addScene(SceneFactory::createEmptyScene());
-
-        while(!glfwWindowShouldClose(window)){
-			const double delta = timer.delta();
-
-			processInput(window);
-
-			audioManager.update();
-
-			glClearStencil(0);
-			glClearColor(0.1f,0.1f,0.1f,1.0f);
-			glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT| GL_STENCIL_BUFFER_BIT);
-			
-			sceneManger.update(delta);
-			sceneManger.render();
-
-			glfwSwapBuffers(window);
-			glfwPollEvents();
-
-			if(sceneManger.allFinished()){
-				spdlog::info("SceneManager meldet alle Szenen als fertig. Programm wird beendet.");
-				break;
-			}
-        }    
+		runLoop();
 	}
 
-    glfwTerminate();
-
-	audioManager.stopMusic();
 }
 
 
@@ -130,5 +104,30 @@ void DemoApp::initLogger() {
 void DemoApp::processInput(GLFWwindow* window){
     if(glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS){
         glfwSetWindowShouldClose(window, true);
+	}
+}
+
+void DemoApp::runLoop(){
+	while(!glfwWindowShouldClose(window)){
+		const double delta = timer.delta();
+
+		processInput(window);
+
+		audioManager.update();
+
+		glClearStencil(0);
+		glClearColor(0.1f,0.1f,0.1f,1.0f);
+		glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT| GL_STENCIL_BUFFER_BIT);
+
+		sceneManager.update(delta);
+		sceneManager.render();
+
+		glfwSwapBuffers(window);
+		glfwPollEvents();
+
+		if(sceneManager.allFinished()){
+			spdlog::info("SceneManager meldet alle Szenen als fertig. Programm wird beendet.");
+			break;
+		}
 	}
 }

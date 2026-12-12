@@ -11,17 +11,22 @@
 class DemoApp {
 
     private:
+        SceneManager sceneManager;
         ViewportHandler viewportHandler;
         AudioManager audioManager;
         MarcelsTimer timer;
-		SceneManager sceneManger;
+        GLFWwindow* window;
 
     private: 
         void initLogger();
         void initRessource();
         void processInput(GLFWwindow *window);
+        void createWindow();
+        void runLoop();
+
     public:
         DemoApp();
+        ~DemoApp();
         void run();
 
 };
