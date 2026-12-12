@@ -16,7 +16,6 @@ DemoApp::DemoApp(){
 DemoApp::~DemoApp(){
 	sceneManager.clear();
 	glfwTerminate();
-	audioManager.stopMusic();
 }
 
 void DemoApp::initRessource(){
@@ -99,6 +98,8 @@ void DemoApp::run(){
 		runLoop();
 	}
 	glDisable(GL_DEPTH_TEST);
+
+	audioManager.stopMusic();
 
 }
 

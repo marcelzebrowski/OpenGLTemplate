@@ -35,5 +35,7 @@ bool SceneManager::allFinished() const{
 }
 
 void SceneManager::clear() {
-    // todo destroy all scenes
+    scenes.clear();
+    currentSceneIndex = 0;
+    globalTime = 0.0f;
 }
