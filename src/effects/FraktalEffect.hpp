@@ -10,7 +10,7 @@ private:
 public:
     FraktalEffect(std::unique_ptr<Fraktal> fraktal, double startTime, double duration);
 protected:
-    void onUpdate(double deltaTime, double localTime) override;
+    void onUpdate(const TimeContext& timeContext) override;
     void onRender(double sceneTime) override;
 
 };

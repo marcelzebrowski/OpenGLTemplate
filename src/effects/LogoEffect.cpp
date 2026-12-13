@@ -7,8 +7,8 @@ LogoEffect::LogoEffect(std::unique_ptr<PictureAnimatorManager> pictureAnimatorMa
 }
 
 
-void LogoEffect::onUpdate(double deltaTime, double elapsed){
-    pictureAnimatorManager->update(deltaTime, &projection);
+void LogoEffect::onUpdate(const TimeContext& timeContext){
+    pictureAnimatorManager->update(timeContext.deltaTime, &projection);
 }
 
 void LogoEffect::onRender(double sceneTime){

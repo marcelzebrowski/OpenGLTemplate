@@ -9,9 +9,9 @@ FadeEffect::FadeEffect(std::unique_ptr<Effect> innerEffect, double startTime, do
         fadeTime(fadeTime){
 }
 
-void FadeEffect::onUpdate(double deltaTime, double localTime){
+void FadeEffect::onUpdate(const TimeContext& timeContext){
 
-    innerEffect->update(localTime, deltaTime);
+    innerEffect->update(timeContext);
 }
 
 void FadeEffect::onRender(double sceneTime){

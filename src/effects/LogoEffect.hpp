@@ -11,7 +11,7 @@ public:
     LogoEffect(std::unique_ptr<PictureAnimatorManager> pictureAnimatorManager, double startTime, double duration);
 
 protected:
-    void onUpdate(double deltaTime, double elapsed) override;
+    void onUpdate(const TimeContext& timeContext) override;
     void onRender(double sceneTime) override;
 
 };

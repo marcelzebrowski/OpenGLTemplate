@@ -2,6 +2,7 @@
 #define FADEEFFECT_HPP
 #include <memory>
 #include "core/Effect.hpp"
+#include "core/TimeContext.hpp"
 
 
 class FadeEffect : public Effect{
@@ -15,7 +16,7 @@ public:
     FadeEffect(std::unique_ptr<Effect> innerEffect, double startTime, double fadeTime, bool fadeIn);
 
 protected:
-    void onUpdate(double deltaTime, double localTime) override;
+    void onUpdate(const TimeContext& timeContext) override;
     void onRender(double localTime) override;
 
 public:

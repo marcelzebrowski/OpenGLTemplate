@@ -6,8 +6,8 @@ EmptyEffect::EmptyEffect(std::unique_ptr<Empty> empty, double startTime, double 
 
 }
 
-void EmptyEffect::onUpdate(double deltaTime, double localTime){
-    empty->update(deltaTime);
+void EmptyEffect::onUpdate(const TimeContext& timeContext){
+    empty->update(timeContext.deltaTime);
 }
 
 void EmptyEffect::onRender(double sceneTime){

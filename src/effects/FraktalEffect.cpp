@@ -4,8 +4,8 @@
 FraktalEffect::FraktalEffect(std::unique_ptr<Fraktal> fraktal, double startTime, double duration):Effect(startTime,duration), fraktal(std::move(fraktal)){
 }
 
-void FraktalEffect::onUpdate(double deltaTime, double localTime){
-    frakValue += deltaTime;
+void FraktalEffect::onUpdate(const TimeContext& timeContext){
+    frakValue += timeContext.deltaTime;
     fraktal->update(frakValue);
 }
 

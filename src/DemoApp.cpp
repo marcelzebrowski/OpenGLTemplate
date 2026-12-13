@@ -91,7 +91,7 @@ void DemoApp::createWindow(){
 
 void DemoApp::run(){
 
-	audioManager.playMusic("sound/m4rc0-they-live.mp3");
+	audioManager.playMusic("sound/share_and_enjoy.mod");
 
     glEnable(GL_DEPTH_TEST);
 	{

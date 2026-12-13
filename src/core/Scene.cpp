@@ -1,4 +1,5 @@
 #include "core/Scene.hpp"
+#include "TimeContext.hpp"
 
 Scene::Scene():sceneTime(0.0f){
 }
@@ -6,8 +7,10 @@ Scene::Scene():sceneTime(0.0f){
 void Scene::update(double deltaTime){
     sceneTime += deltaTime;
 
+    TimeContext timeContext{sceneTime, deltaTime};
+
     for(auto& effect : effects){
-        effect->update(sceneTime, deltaTime);
+        effect->update(timeContext);
     }
 }
 

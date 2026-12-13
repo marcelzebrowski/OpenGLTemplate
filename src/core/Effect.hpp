@@ -2,6 +2,7 @@
 #define EFFECT_HPP
 #include <glm/glm.hpp>
 #include "TimeRange.hpp"
+#include "TimeContext.hpp"
 
 class Effect {
 protected:
@@ -9,13 +10,13 @@ protected:
     float alpha = 1.0f;
     glm::mat4 projection, model, view;
 protected:
-    virtual void onUpdate(double deltaTime, double localTime) = 0; // abstract
+    virtual void onUpdate(const TimeContext& timeContext) = 0; // abstract
     virtual void onRender(double sceneTime) = 0;
 public:
     Effect(double startTime, double duration);
     virtual ~Effect() = default;
 
-    virtual void update(double sceneTime, double deltaTime);
+    virtual void update(const TimeContext& timeContext);
     virtual void render(double sceneTime);
     virtual bool isFinished(double sceneTime) const;
 

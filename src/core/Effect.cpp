@@ -1,15 +1,22 @@
 #include "core/Effect.hpp"
+#include "TimeContext.hpp"
 
 Effect::Effect(double startTime, double duration):timeRange(startTime,duration){
 }
 
-void Effect::update(double sceneTime, double deltaTime){
+void Effect::update(const TimeContext &timeContext){
 
-    if(!timeRange.isActive(sceneTime)){
+    if(!timeRange.isActive(timeContext.time)){
         return;
     }
 
-    onUpdate(deltaTime, timeRange.localTime(sceneTime));
+
+    // Die Szenenzeit wird in die lokale Effektzeit umgerechnet,
+    // damit jeder Effekt unabhängig von seiner Startzeit bei 0 beginnt.
+    // deltaTime bleibt dabei unverändert.
+    TimeContext localContext{timeRange.localTime(timeContext.time), timeContext.deltaTime};
+
+    onUpdate(localContext);
 }
 
 void Effect::render(double sceneTime){
