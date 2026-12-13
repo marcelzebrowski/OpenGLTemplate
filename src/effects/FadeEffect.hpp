@@ -8,18 +8,18 @@ class FadeEffect : public Effect{
 private:
     std::unique_ptr<Effect> innerEffect;
     bool fadeIn;
-    float fadeTime;
+    double fadeTime;
 
 
 public:
-    FadeEffect(std::unique_ptr<Effect> innerEffect, float startTime, float fadeTime, bool fadeIn);
+    FadeEffect(std::unique_ptr<Effect> innerEffect, double startTime, double fadeTime, bool fadeIn);
 
 protected:
-    void onUpdate(float deltaTime, float localTime) override;
-    void onRender() override;
+    void onUpdate(double deltaTime, double localTime) override;
+    void onRender(double localTime) override;
 
 public:
-    bool isFinished() const override;
+    bool isFinished(double sceneTime) const;
 };
 
 #endif

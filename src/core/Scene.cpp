@@ -3,7 +3,7 @@
 Scene::Scene():sceneTime(0.0f){
 }
 
-void Scene::update(float deltaTime){
+void Scene::update(double deltaTime){
     sceneTime += deltaTime;
 
     for(auto& effect : effects){
@@ -14,14 +14,14 @@ void Scene::update(float deltaTime){
 void Scene::render(){
     if(!isFinished()){
         for(auto& effect : effects){
-            effect->render();
+            effect->render(sceneTime);
         }
     }
 }
 
 bool Scene::isFinished() const {
     for(const auto& effect : effects){
-        if(!effect->isFinished()){
+        if(!effect->isFinished(sceneTime)){
             return false;
         }
     }

@@ -1,25 +1,23 @@
 #ifndef EFFECT_HPP
 #define EFFECT_HPP
 #include <glm/glm.hpp>
+#include "TimeRange.hpp"
+
 class Effect {
 protected:
-    float startTime = 0.0f;
-    float duration = -1.0f; // infinitely
-    float elapsed = 0.0f; // how long the scene has been going on
-    bool started = false;
-    bool finished = false;
+    TimeRange timeRange;
     float alpha = 1.0f;
     glm::mat4 projection, model, view;
 protected:
-    virtual void onUpdate(float deltaTime, float elapsed) = 0; // abstract
-    virtual void onRender() = 0;
+    virtual void onUpdate(double deltaTime, double localTime) = 0; // abstract
+    virtual void onRender(double sceneTime) = 0;
 public:
-    Effect(float startTime, float duration);
+    Effect(double startTime, double duration);
     virtual ~Effect() = default;
-    virtual void update(float sceneTime, float deltaTime);
-    virtual void render();
 
-    virtual bool isFinished() const;
+    virtual void update(double sceneTime, double deltaTime);
+    virtual void render(double sceneTime);
+    virtual bool isFinished(double sceneTime) const;
 
     void setAlpha(float a);
     float getAlpha() const;

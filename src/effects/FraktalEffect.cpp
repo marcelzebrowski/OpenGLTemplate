@@ -1,15 +1,14 @@
 #include "objects/Fraktal.hpp"
 #include "effects/FraktalEffect.hpp"
 
-FraktalEffect::FraktalEffect(std::unique_ptr<Fraktal> fraktal, float startTime, float duration):Effect(startTime,duration), fraktal(std::move(fraktal)){
-    frakValue = 0.0f;
+FraktalEffect::FraktalEffect(std::unique_ptr<Fraktal> fraktal, double startTime, double duration):Effect(startTime,duration), fraktal(std::move(fraktal)){
 }
 
-void FraktalEffect::onUpdate(float deltaTime, float localTime){
+void FraktalEffect::onUpdate(double deltaTime, double localTime){
     frakValue += deltaTime;
     fraktal->update(frakValue);
 }
 
-void FraktalEffect::onRender(){
+void FraktalEffect::onRender(double sceneTime){
     fraktal->render(alpha);
 }

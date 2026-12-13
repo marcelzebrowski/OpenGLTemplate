@@ -9,11 +9,11 @@ class EmptyEffect : public Effect{
 private:
     std::unique_ptr<Empty> empty;
 public:
-    EmptyEffect(std::unique_ptr<Empty> empty, float startTime, float durationTime);
+    EmptyEffect(std::unique_ptr<Empty> empty, double startTime, double duration);
 
 protected:
-    void onUpdate(float deltaTime, float elapsed) override;
-    void onRender() override;
+    void onUpdate(double deltaTime, double localTime) override;
+    void onRender(double sceneTime) override;
 
 };
 

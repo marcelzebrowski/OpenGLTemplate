@@ -2,28 +2,30 @@
 #include <algorithm>
 #include "effects/FadeEffect.hpp"
 
-FadeEffect::FadeEffect(std::unique_ptr<Effect> innerEffect, float start, float fadeTime, bool fadeIn)
-    :   Effect(start, -1.0f), // no automatic end 
+FadeEffect::FadeEffect(std::unique_ptr<Effect> innerEffect, double startTime, double fadeTime, bool fadeIn)
+    :   Effect(startTime, -1.0), // no automatic end 
         innerEffect(std::move(innerEffect)), 
         fadeIn(fadeIn),
         fadeTime(fadeTime){
 }
 
-void FadeEffect::onUpdate(float deltaTime, float localTime){
+void FadeEffect::onUpdate(double deltaTime, double localTime){
 
-    innerEffect->update(startTime + elapsed, deltaTime);
+    innerEffect->update(localTime, deltaTime);
 }
 
-void FadeEffect::onRender(){
+void FadeEffect::onRender(double sceneTime){
 
-    const float t = fadeTime > 0.0f ? std::clamp(elapsed / fadeTime, 0.0f, 1.0f) : 1.0f;
-    const float myAlpha = fadeIn ? t : (1.0f - t);
+    const double t = fadeTime > 0.0 
+        ? std::clamp(sceneTime / fadeTime, 0.0, 1.0) 
+        : 1.0;
+    const float myAlpha = fadeIn ? t : (1.0 - t);
 
     innerEffect->setAlpha(myAlpha);
-    innerEffect->render();
+    innerEffect->render(sceneTime);
 
 }
 
-bool FadeEffect::isFinished() const{
-    return innerEffect->isFinished();
+bool FadeEffect::isFinished(double sceneTime) const{
+    return innerEffect->isFinished(sceneTime);
 }

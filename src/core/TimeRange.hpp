@@ -10,7 +10,7 @@ struct TimeRange {
     }
 
     bool hasStarted(double time) const {
-        time >= start;
+        return time >= start;
     }
 
     bool isFinished(double time) const {

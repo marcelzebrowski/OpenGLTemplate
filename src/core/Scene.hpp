@@ -7,14 +7,13 @@
 class Scene {
 protected:
     std::vector<std::unique_ptr<Effect>> effects;
-    float sceneTime;
+    double sceneTime;
 public:
     Scene();
     void addEffect(std::unique_ptr<Effect> effect);
-    void update(float deltaTime);
+    void update(double deltaTime);
     void render();
     bool isFinished() const;
 
 };
 #endif
-P

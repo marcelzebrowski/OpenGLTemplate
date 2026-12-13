@@ -8,11 +8,11 @@ class LogoEffect : public Effect {
 private:
     std::unique_ptr<PictureAnimatorManager> pictureAnimatorManager;
 public:
-    LogoEffect(std::unique_ptr<PictureAnimatorManager> pictureAnimatorManager, float startTime, float duration);
+    LogoEffect(std::unique_ptr<PictureAnimatorManager> pictureAnimatorManager, double startTime, double duration);
 
 protected:
-    void onUpdate(float deltaTime, float elapsed) override;
-    void onRender() override;
+    void onUpdate(double deltaTime, double elapsed) override;
+    void onRender(double sceneTime) override;
 
 };
 

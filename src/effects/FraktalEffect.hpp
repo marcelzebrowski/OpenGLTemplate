@@ -5,13 +5,13 @@
 #include "objects/Fraktal.hpp"
 class FraktalEffect : public Effect{
 private:
-    float frakValue;
+    double frakValue = 0.0;
     std::unique_ptr<Fraktal> fraktal;
 public:
-    FraktalEffect(std::unique_ptr<Fraktal> fraktal, float start, float duration);
+    FraktalEffect(std::unique_ptr<Fraktal> fraktal, double startTime, double duration);
 protected:
-    void onUpdate(float deltaTime, float localTime) override;
-    void onRender() override;
+    void onUpdate(double deltaTime, double localTime) override;
+    void onRender(double sceneTime) override;
 
 };
 #endif

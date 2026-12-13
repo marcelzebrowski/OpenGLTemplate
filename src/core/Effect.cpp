@@ -1,45 +1,28 @@
 #include "core/Effect.hpp"
 
-Effect::Effect(float startTime, float duration):startTime(startTime), duration(duration){
-
+Effect::Effect(double startTime, double duration):timeRange(startTime,duration){
 }
 
-void Effect::update(float sceneTime, float deltaTime){
+void Effect::update(double sceneTime, double deltaTime){
 
-    if(finished){
+    if(!timeRange.isActive(sceneTime)){
         return;
     }
 
-    if(sceneTime < startTime){
-        return;
-    }
-
-    if(!started){
-        started = true;
-    }
-
-    elapsed = sceneTime - startTime;
-
-    // check scene is finished
-    if(duration > 0.0f && elapsed >= duration){
-        finished = true;
-        return;
-    }
-
-    onUpdate(deltaTime, elapsed);
+    onUpdate(deltaTime, timeRange.localTime(sceneTime));
 }
 
-void Effect::render(){
+void Effect::render(double sceneTime){
 
-    if(!started || finished){
+    if(!timeRange.isActive(sceneTime)){
         return;
     }
 
-    onRender();
+    onRender(timeRange.localTime(sceneTime));
 }
 
-bool Effect::isFinished() const{
-    return finished;
+bool Effect::isFinished(double sceneTime) const{
+    return timeRange.isFinished(sceneTime);
 }
 
 float Effect::getAlpha() const{

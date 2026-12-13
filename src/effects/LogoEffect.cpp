@@ -2,15 +2,15 @@
 
 
 LogoEffect::LogoEffect(std::unique_ptr<PictureAnimatorManager> pictureAnimatorManager, 
-    float startTime, float duration)
+    double startTime, double duration)
     : Effect(startTime, duration), pictureAnimatorManager(std::move(pictureAnimatorManager)){
 }
 
 
-void LogoEffect::onUpdate(float deltaTime, float elapsed){
+void LogoEffect::onUpdate(double deltaTime, double elapsed){
     pictureAnimatorManager->update(deltaTime, &projection);
 }
 
-void LogoEffect::onRender(){
+void LogoEffect::onRender(double sceneTime){
     pictureAnimatorManager->render();
 }
