@@ -1,6 +1,8 @@
 #ifndef TIMERANGE_HPP
 #define TIMERANGE_HPP
 
+#include "TimeContext.hpp"
+
 struct TimeRange {
     double start = 0.0;
     double duration = -1.0; // Dauer -1 = unlimited
@@ -23,6 +25,23 @@ struct TimeRange {
 
     double localTime(double time) const { // elapsed time since start time
         return time - start;
+    }
+
+    bool justStarted(const TimeContext& context) const{
+        const double currentTime = context.time;
+        const double previousTime = currentTime - context.deltaTime;
+
+        if(previousTime == 0.0 && start == 0.0){
+            return true;
+        }
+
+        return !hasStarted(previousTime) && hasStarted(currentTime);
+    }
+
+    bool justFinished(const TimeContext& context) const{
+        const double currentTime = context.time;
+        const double previousTime = currentTime - context.deltaTime;
+        return !isFinished(previousTime) && isFinished(currentTime);
     }
 };
 

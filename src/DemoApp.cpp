@@ -19,7 +19,7 @@ DemoApp::~DemoApp(){
 }
 
 void DemoApp::initRessource(){
-    sceneManager.addScene(SceneFactory::createEmptyScene());
+    sceneManager.addScene(SceneFactory::createEmptyScenes());
 }
 
 void DemoApp::createWindow(){

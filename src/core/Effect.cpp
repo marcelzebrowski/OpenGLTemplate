@@ -1,15 +1,24 @@
 #include "core/Effect.hpp"
 #include "TimeContext.hpp"
+#include <spdlog/spdlog.h>
 
-Effect::Effect(double startTime, double duration):timeRange(startTime,duration){
+Effect::Effect(TimeRange timeRange):timeRange(timeRange){
 }
 
 void Effect::update(const TimeContext &timeContext){
 
+    // Effekt startet
+    if(timeRange.justStarted(timeContext)){
+        spdlog::debug("{} started at {:.3f}s", getDebugInfo(), timeContext.time);
+    }
+    // Effekt endet
+    if(timeRange.justFinished(timeContext)){
+        spdlog::debug("{} finished at {:.3f}s", getDebugInfo(), timeContext.time);
+    }
+
     if(!timeRange.isActive(timeContext.time)){
         return;
     }
-
 
     // Die Szenenzeit wird in die lokale Effektzeit umgerechnet,
     // damit jeder Effekt unabhängig von seiner Startzeit bei 0 beginnt.
@@ -48,4 +57,8 @@ void Effect::setMatrices(const glm::mat4& projection, const glm::mat4& view, con
 
 void Effect::setProjectionMatrix(const glm::mat4& projection){
     this->projection = projection;
+}
+
+std::string Effect::getDebugInfo() const{
+    return "Effect";
 }

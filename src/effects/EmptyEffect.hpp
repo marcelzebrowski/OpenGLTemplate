@@ -8,12 +8,14 @@
 class EmptyEffect : public Effect{
 private:
     std::unique_ptr<Empty> empty;
+    glm::vec3 color;
 public:
-    EmptyEffect(std::unique_ptr<Empty> empty, double startTime, double duration);
+    EmptyEffect(std::unique_ptr<Empty> empty, TimeRange timeRange, glm::vec3 color);
 
 protected:
     void onUpdate(const TimeContext& timeContext) override;
-    void onRender(double sceneTime) override;
+    void onRender(double localTime) override;
+    std::string getDebugInfo() const override;
 
 };
 

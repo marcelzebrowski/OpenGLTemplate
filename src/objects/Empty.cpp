@@ -9,7 +9,7 @@ Empty::~Empty(){
 void Empty::update(float delta){
 }
 
-void Empty::render(){
-    glClearColor(0.0f, 1.0f, 0.0f, 1.0f);
+void Empty::render(const glm::vec3& color){
+    glClearColor(color.r, color.g, color.b, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
 }

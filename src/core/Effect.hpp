@@ -3,6 +3,7 @@
 #include <glm/glm.hpp>
 #include "TimeRange.hpp"
 #include "TimeContext.hpp"
+#include <string>
 
 class Effect {
 protected:
@@ -12,8 +13,9 @@ protected:
 protected:
     virtual void onUpdate(const TimeContext& timeContext) = 0; // abstract
     virtual void onRender(double sceneTime) = 0;
+    virtual std::string getDebugInfo() const;
 public:
-    Effect(double startTime, double duration);
+    Effect(const TimeRange timeRange);
     virtual ~Effect() = default;
 
     virtual void update(const TimeContext& timeContext);
