@@ -21,7 +21,7 @@ std::unique_ptr<Effect> SceneFactory::createEmptyEffect(){
 
     // todo add timeline
 
-    float startTime = 1.0f;
+    float startTime = 5.0f;
     float durationTime = 10.0f;
     auto empty = std::make_unique<Empty>();
     auto emptyEffect = std::make_unique<EmptyEffect>(std::move(empty),startTime, durationTime);
