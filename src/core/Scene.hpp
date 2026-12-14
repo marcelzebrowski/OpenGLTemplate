@@ -7,6 +7,7 @@
 class Scene {
 protected:
     std::vector<std::unique_ptr<Effect>> effects;
+    double sceneDuration;
     double sceneTime;
 public:
     Scene();
@@ -15,5 +16,8 @@ public:
     void render();
     bool isFinished() const;
 
+    double getRemainingTime() const;
+    double getDuration() const;
+    double getElapsedTime() const;
 };
 #endif

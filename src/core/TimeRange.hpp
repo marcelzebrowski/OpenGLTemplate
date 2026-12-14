@@ -1,6 +1,7 @@
 #ifndef TIMERANGE_HPP
 #define TIMERANGE_HPP
 
+#include <limits>
 #include "TimeContext.hpp"
 
 struct TimeRange {
@@ -42,6 +43,10 @@ struct TimeRange {
         const double currentTime = context.time;
         const double previousTime = currentTime - context.deltaTime;
         return !isFinished(previousTime) && isFinished(currentTime);
+    }
+
+    double getEndTime() const{
+        return isInfinite()?std::numeric_limits<double>::infinity() : start + duration;
     }
 };
 

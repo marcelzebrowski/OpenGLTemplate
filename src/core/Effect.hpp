@@ -24,6 +24,7 @@ public:
 
     void setAlpha(float a);
     float getAlpha() const;
+    const TimeRange& getTimeRange() const;
     virtual void setMatrices(const glm::mat4& projection, const glm::mat4& view, const glm::mat4& model);
     virtual void setProjectionMatrix(const glm::mat4& projection);
 };

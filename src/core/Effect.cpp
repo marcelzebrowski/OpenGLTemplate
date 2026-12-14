@@ -62,3 +62,7 @@ void Effect::setProjectionMatrix(const glm::mat4& projection){
 std::string Effect::getDebugInfo() const{
     return "Effect";
 }
+
+const TimeRange& Effect::getTimeRange() const{
+    return timeRange;
+}
